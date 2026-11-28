@@ -93,72 +93,75 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
       },
       child: Scaffold(
         // backgroundColor: const Color(0xffbc9d61),
-        body: ValueListenableBuilder<bool>(
-          valueListenable: hasInternetNotifier,
-          builder: (context, hasInternet, child) {
-            return hasInternet
-                ? Stack(
-                    children: [
-                      InAppWebView(
-                        initialUrlRequest: URLRequest(url: WebUri(baseUrl)),
-                        initialSettings: InAppWebViewSettings(
-                          transparentBackground: true,
-                          javaScriptEnabled: true,
-                          mediaPlaybackRequiresUserGesture: false,
-                          underPageBackgroundColor: const Color(0xffbc9d61),
-                          useShouldOverrideUrlLoading: true,
-                          clearCache: false,
-                          allowFileAccessFromFileURLs: true,
-                          allowUniversalAccessFromFileURLs: true,
-                        ),
-                        onWebViewCreated: (controller) {
-                          webViewController = controller;
-                        },
-                        shouldOverrideUrlLoading:
-                            (controller, navigationAction) async {
-                          final url = navigationAction.request.url.toString();
-                          if (url.contains(baseUrl)) {
-                            return NavigationActionPolicy.ALLOW;
-                          }
+        body: SafeArea(
+          child: ValueListenableBuilder<bool>(
+            valueListenable: hasInternetNotifier,
+            builder: (context, hasInternet, child) {
+              return hasInternet
+                  ? Stack(
+                      children: [
+                        InAppWebView(
+                          initialUrlRequest: URLRequest(url: WebUri(baseUrl)),
+                          initialSettings: InAppWebViewSettings(
+                            transparentBackground: true,
+                            javaScriptEnabled: true,
+                            mediaPlaybackRequiresUserGesture: false,
+                            underPageBackgroundColor: const Color(0xffbc9d61),
+                            useShouldOverrideUrlLoading: true,
+                            clearCache: false,
+                            allowFileAccessFromFileURLs: true,
+                            allowUniversalAccessFromFileURLs: true,
+                          ),
+                          onWebViewCreated: (controller) {
+                            webViewController = controller;
+                          },
+                          shouldOverrideUrlLoading:
+                              (controller, navigationAction) async {
+                            final url = navigationAction.request.url.toString();
+                            if (url.contains(baseUrl)) {
+                              return NavigationActionPolicy.ALLOW;
+                            }
 
-                          final opened = await _tryOpenUrl(url);
-                          if (!opened) {
-                            _showSnackBar("⚠️ الرابط غير صالح");
-                          }
-                          return NavigationActionPolicy.CANCEL;
-                        },
-                        onLoadStart: (controller, url) {
-                          isLoadingNotifier.value = true;
-                        },
-                        onLoadStop: (controller, url) async {
-                          isLoadingNotifier.value = false;
-                        },
-                        onReceivedError: (controller, request, error) {
-                          // تحقق من نوع الخطأ - فقط أخطاء الاتصال تؤدي إلى تغيير حالة الإنترنت
-                          if (error.type ==
-                                  WebResourceErrorType
-                                      .NOT_CONNECTED_TO_INTERNET ||
-                              error.type == WebResourceErrorType.TIMEOUT ||
-                              error.type == WebResourceErrorType.HOST_LOOKUP ||
-                              error.type ==
-                                  WebResourceErrorType.CONNECTION_ABORTED ||
-                              error.type ==
-                                  WebResourceErrorType
-                                      .NETWORK_CONNECTION_LOST) {
-                            hasInternetNotifier.value = false;
-                          }
-                        },
-                        onPermissionRequest: (controller, request) async {
-                          return PermissionResponse(
-                            resources: request.resources,
-                            action: PermissionResponseAction.GRANT,
-                          );
-                        },
-                      ),
-                    ],
-                  )
-                : _noInternetWidget();
-          },
+                            final opened = await _tryOpenUrl(url);
+                            if (!opened) {
+                              _showSnackBar("⚠️ الرابط غير صالح");
+                            }
+                            return NavigationActionPolicy.CANCEL;
+                          },
+                          onLoadStart: (controller, url) {
+                            isLoadingNotifier.value = true;
+                          },
+                          onLoadStop: (controller, url) async {
+                            isLoadingNotifier.value = false;
+                          },
+                          onReceivedError: (controller, request, error) {
+                            // تحقق من نوع الخطأ - فقط أخطاء الاتصال تؤدي إلى تغيير حالة الإنترنت
+                            if (error.type ==
+                                    WebResourceErrorType
+                                        .NOT_CONNECTED_TO_INTERNET ||
+                                error.type == WebResourceErrorType.TIMEOUT ||
+                                error.type ==
+                                    WebResourceErrorType.HOST_LOOKUP ||
+                                error.type ==
+                                    WebResourceErrorType.CONNECTION_ABORTED ||
+                                error.type ==
+                                    WebResourceErrorType
+                                        .NETWORK_CONNECTION_LOST) {
+                              hasInternetNotifier.value = false;
+                            }
+                          },
+                          onPermissionRequest: (controller, request) async {
+                            return PermissionResponse(
+                              resources: request.resources,
+                              action: PermissionResponseAction.GRANT,
+                            );
+                          },
+                        ),
+                      ],
+                    )
+                  : _noInternetWidget();
+            },
+          ),
         ),
       ),
     );
