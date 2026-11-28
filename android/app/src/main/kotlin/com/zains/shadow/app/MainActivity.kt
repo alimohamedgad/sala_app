@@ -1,4 +1,4 @@
-package com.ddperfume.store.app
+package com.zains.shadow.app
 
 import io.flutter.embedding.android.FlutterActivity
 

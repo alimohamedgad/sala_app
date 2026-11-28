@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Center(
           child: Image.asset(
             // 'assets/logo_new.png',
-            'assets/dd_perfume_logo.png',
+            'assets/zain_logo.png',
             width: 250,
             height: 250,
           ),

@@ -1,6 +1,6 @@
 flutter_native_splash:
   color: "#ffffff"
-  image: assets/dd_perfume_logo.png
+  image: assets/zain_logo.png
   
   android: true
   ios: true
