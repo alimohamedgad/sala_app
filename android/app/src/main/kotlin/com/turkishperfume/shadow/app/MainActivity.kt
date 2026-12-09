@@ -1,4 +1,4 @@
-package com.net.prizero.app
+package com.turkishperfume.shadow.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: ClipOval(
           child: Image.asset(
             // 'assets/logo_new.png',
-            'assets/prizero_logo.png',
+            'assets/turkish_perfume.jpeg',
             fit: BoxFit.cover,
           ),
         ),

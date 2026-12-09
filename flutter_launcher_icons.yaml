@@ -1,10 +1,10 @@
 # flutter pub run flutter_launcher_icons
 flutter_launcher_icons:
-  image_path: "assets/prizero_logo.png"
+  image_path: "assets/turkish_perfume.jpeg"
   android: true
   min_sdk_android: 21
   adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/prizero_logo.png"
+  adaptive_icon_foreground: "assets/turkish_perfume.jpeg"
   # تقليل الـ inset ليكون متوازن (30 بدلاً من 60) لضمان ظهور الأيقونة بوضوح
   adaptive_icon_foreground_inset: 30
   ios: true
